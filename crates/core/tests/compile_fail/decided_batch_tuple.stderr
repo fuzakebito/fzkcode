@@ -1,0 +1,15 @@
+error[E0423]: cannot initialize a tuple struct which contains private fields
+ --> tests/compile_fail/decided_batch_tuple.rs
+  |
+  |     let _forged = DecidedBatch(vec![decoded]);
+  |                   ^^^^^^^^^^^^
+  |
+note: constructor is not visible here due to private fields
+ --> src/event.rs
+  |
+  | pub struct DecidedBatch(Vec<Event>);
+  |                         ^^^^^^^^^^ private field
+help: you might have meant to use the `new` associated function
+  |
+7 |     let _forged = DecidedBatch::new(vec![decoded]);
+  |                               +++++

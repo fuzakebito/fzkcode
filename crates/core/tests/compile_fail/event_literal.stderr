@@ -1,0 +1,11 @@
+error[E0223]: ambiguous associated type
+  --> tests/compile_fail/event_literal.rs
+   |
+   |     let _forged = Event::PortOpened {
+   |                   ^^^^^^^^^^^^^^^^^
+   |
+help: if there were a trait named `Example` with associated type `PortOpened` implemented for `Event`, you could use the fully-qualified path
+   |
+17 -     let _forged = Event::PortOpened {
+17 +     let _forged = <Event as Example>::PortOpened {
+   |

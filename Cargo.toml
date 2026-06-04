@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/shell"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+publish = false
+
+# W-boundary precondition (review item R3-5): the opaque Event/DecidedBatch
+# privacy boundary that enforces invariant W rests on safe-Rust visibility.
+# Forbidding unsafe code workspace-wide makes transmute/forging impossible.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.dependencies]
+# Local crates
+core = { path = "crates/core" }
+# Shell runtime deps
+rusqlite = { version = "0.32", features = ["bundled"] }
+fs2 = "0.4"
+# Dev / test deps (consumed by later tasks)
+proptest = "1"
+trybuild = "1"
+tempfile = "3"

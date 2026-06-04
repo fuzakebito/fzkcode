@@ -1,0 +1,10 @@
+error[E0624]: associated function `new` is private
+ --> tests/compile_fail/decided_batch_new.rs
+  |
+  |     let _forged = DecidedBatch::new(Vec::<Event>::new());
+  |                                 ^^^ private associated function
+  |
+ ::: src/event.rs
+  |
+  |     pub(crate) fn new(events: Vec<Event>) -> Self {
+  |     --------------------------------------------- private associated function defined here

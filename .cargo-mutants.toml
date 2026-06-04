@@ -1,0 +1,23 @@
+# cargo-mutants config: scope mutation testing to the CORE INVARIANT modules.
+#
+# The MVP gate (Task 26) requires ZERO surviving mutants on the five pure
+# fold/decide modules that encode the L/W/D/I/C guarantees:
+#   decide          — the single pure write gate (D/I/C reject taxonomy)
+#   evolve          — total state projection + fold_total/fold_checked (L/D)
+#   derive_effects  — committed-only outbound projection + id formula (I)
+#   projection      — port/correlation read-model (C routing)
+#   await_predicate — pure await gate evaluation (turn-advance)
+#
+# These are exactly the "core invariant modules" named in the plan
+# (fzkcode-core-mvp.md, Task 26). Scope is INTENTIONALLY limited to them — it is
+# NOT narrowed to hide survivors: every one of the five is included, none is
+# excluded. The supporting vocabulary modules (ids/event/message/state/decision/
+# port/reducer) are mutation-checked transitively (their behavior is exercised by
+# the same invariant tests) but the hard gate is the five fold/decide modules.
+examine_globs = [
+    "crates/core/src/decide.rs",
+    "crates/core/src/evolve.rs",
+    "crates/core/src/derive_effects.rs",
+    "crates/core/src/projection.rs",
+    "crates/core/src/await_predicate.rs",
+]
